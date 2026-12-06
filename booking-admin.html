@@ -1,1 +1,113 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hamara Beauty | Booking Admin</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="booking-admin.css"></head><body><header><a class="logo" href="index.html">Hamara<span>Beauty</span></a><span>APPOINTMENT MANAGER</span></header><main><section class="intro"><p class="eyebrow">PRIVATE ADMIN AREA</p><h1>Booking <em>dashboard.</em></h1><p>Review confirmed appointments and manage availability.</p></section><section class="panel auth"><label for="token">Admin token</label><input id="token" type="password" placeholder="Enter BOOKING_ADMIN_TOKEN"><button id="loadBtn">Load appointments</button><small>Keep this token private. Do not share it with customers.</small></section><div id="status" role="status"></div><section class="panel"><div class="toolbar"><h2>Appointments</h2><input id="filterDate" type="date"><select id="filterStatus"><option value="">All statuses</option><option>confirmed</option><option>cancelled</option></select><button id="refreshBtn">Refresh</button></div><div id="bookings" class="bookings"><p>Enter your admin token to load appointments.</p></div></section><section class="panel"><h2>Block a date</h2><p class="sub">Block the whole day so no new appointments can be booked.</p><div class="block-row"><input id="blockDate" type="date"><input id="blockReason" maxlength="100" placeholder="Reason (optional)"><button id="blockBtn">Block date</button></div><div id="blockedDates"></div></section></main><script src="booking-admin.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamara Beauty | Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="booking-admin.css">
+</head>
+<body>
+
+<header class="admin-header">
+  <a class="logo" href="index.html">Hamara<span>Beauty</span></a>
+  <span class="admin-badge">ADMIN DASHBOARD</span>
+  <div class="header-actions">
+    <a href="booking.html" class="header-link"><i class="fa-solid fa-calendar-plus"></i> Booking Page</a>
+    <button id="logoutBtn" class="logout-btn" style="display:none"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+  </div>
+</header>
+
+<!-- LOGIN GATE -->
+<div id="loginGate" class="gate-wrap">
+  <div class="gate-card">
+    <div class="gate-logo">HB</div>
+    <p class="eyebrow">PRIVATE ADMIN AREA</p>
+    <h1>Admin <em>Login</em></h1>
+    <p class="gate-sub">Enter your admin password to access the dashboard.</p>
+    <div class="field">
+      <label for="adminPass">Password</label>
+      <input id="adminPass" type="password" placeholder="Enter admin password" autocomplete="current-password">
+    </div>
+    <div id="loginError" class="login-error" hidden></div>
+    <button id="loginBtn" class="primary-btn">Login <span><i class="fa-solid fa-arrow-right"></i></span></button>
+    <p class="gate-hint">Default password: <strong>hamara2024</strong> — change it in booking-admin.js</p>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<main id="dashboard" style="display:none">
+
+  <!-- STATS ROW -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <i class="fa-solid fa-calendar-check"></i>
+      <div>
+        <span id="statTotal">0</span>
+        <label>Total Bookings</label>
+      </div>
+    </div>
+    <div class="stat-card">
+      <i class="fa-solid fa-clock"></i>
+      <div>
+        <span id="statToday">0</span>
+        <label>Today</label>
+      </div>
+    </div>
+    <div class="stat-card">
+      <i class="fa-solid fa-circle-check"></i>
+      <div>
+        <span id="statConfirmed">0</span>
+        <label>Confirmed</label>
+      </div>
+    </div>
+    <div class="stat-card">
+      <i class="fa-solid fa-xmark-circle"></i>
+      <div>
+        <span id="statCancelled">0</span>
+        <label>Cancelled</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKINGS PANEL -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Appointments</h2>
+      <div class="filter-row">
+        <input id="filterDate" type="date" title="Filter by date">
+        <select id="filterStatus">
+          <option value="">All statuses</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+        <input id="filterSearch" type="text" placeholder="Search name or ref…">
+        <button id="refreshBtn" class="icon-btn" title="Refresh"><i class="fa-solid fa-rotate-right"></i></button>
+        <button id="exportBtn" class="icon-btn" title="Export CSV"><i class="fa-solid fa-download"></i> CSV</button>
+      </div>
+    </div>
+    <div id="bookingsList" class="bookings-list">
+      <p class="empty-msg">Loading appointments…</p>
+    </div>
+  </section>
+
+  <!-- BLOCK DATES PANEL -->
+  <section class="panel">
+    <h2>Block Dates</h2>
+    <p class="panel-sub">Block a full day so no new appointments can be made on that date.</p>
+    <div class="block-row">
+      <input id="blockDate" type="date">
+      <input id="blockReason" maxlength="100" placeholder="Reason (optional)">
+      <button id="blockBtn" class="primary-btn sm">Block Date</button>
+    </div>
+    <div id="blockedList" class="blocked-list"></div>
+  </section>
+
+</main>
+
+<script src="booking-admin.js"></script>
+</body>
+</html>
