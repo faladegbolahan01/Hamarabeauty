@@ -1,1 +1,172 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders | Hamara Beauty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --black:#0b090a; --pink:#e85d91; --pink-light:#f38bb0;
+      --pink-dark:#c94373; --cream:#f8f0ea;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"DM Sans",sans-serif;background:var(--cream);color:var(--black);min-height:100vh}
+    .topbar{background:var(--black);padding:16px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+    .topbar-brand{font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:700;color:#fff;text-decoration:none;letter-spacing:2px}
+    .topbar-nav{display:flex;gap:24px;align-items:center}
+    .topbar-nav a{color:rgba(255,255,255,.75);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s}
+    .topbar-nav a:hover,.topbar-nav a.active{color:var(--pink)}
+    .page-header{background:linear-gradient(135deg,var(--black) 60%,#2a0f1a);color:#fff;padding:56px 32px 48px;text-align:center}
+    .page-header h1{font-family:"Cormorant Garamond",serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;margin-bottom:10px}
+    .page-header p{color:rgba(255,255,255,.65);font-size:.95rem}
+    .pink{color:var(--pink)}
+    .container{max-width:900px;margin:0 auto;padding:40px 20px 80px}
+    .filter-bar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px;align-items:center}
+    .filter-bar input,.filter-bar select{flex:1 1 180px;padding:10px 14px;border:1.5px solid #ddd;border-radius:8px;font-family:"DM Sans",sans-serif;font-size:.875rem;background:#fff;color:var(--black);outline:none;transition:border-color .2s}
+    .filter-bar input:focus,.filter-bar select:focus{border-color:var(--pink)}
+    .filter-bar button{padding:10px 20px;border:none;border-radius:8px;background:#f8d7da;color:#a32929;font-family:"DM Sans",sans-serif;font-size:.875rem;font-weight:600;cursor:pointer}
+    .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+    .stat-card{background:#fff;border-radius:14px;padding:18px 20px;text-align:center;border:1px solid rgba(232,93,145,.12)}
+    .stat-num{font-family:"Cormorant Garamond",serif;font-size:2rem;font-weight:700;color:var(--pink);line-height:1;margin-bottom:4px}
+    .stat-label{font-size:.78rem;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:600}
+    .empty-state{text-align:center;padding:60px 20px;color:#888}
+    .empty-state .icon{font-size:3rem;margin-bottom:16px;color:var(--pink-light)}
+    .empty-state h3{font-family:"Cormorant Garamond",serif;font-size:1.6rem;color:var(--black);margin-bottom:8px}
+    .empty-state p{font-size:.9rem;margin-bottom:24px}
+    .empty-state a{display:inline-block;padding:12px 28px;background:var(--pink);color:#fff;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem}
+    .order-card{background:#fff;border-radius:16px;border:1px solid rgba(0,0,0,.07);margin-bottom:20px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+    .order-header{padding:16px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid #f0f0f0;background:#fafafa}
+    .order-ref{font-family:"Cormorant Garamond",serif;font-size:1.1rem;font-weight:700}
+    .order-date{font-size:.82rem;color:#888}
+    .pill{display:inline-block;padding:4px 14px;border-radius:999px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+    .pill-paid{background:#d1f5e0;color:#1a6e3a}
+    .pill-unpaid{background:#fff3cd;color:#856404}
+    .pill-failed{background:#fde8e8;color:#a32929}
+    .pill-pending{background:#e8f0ff;color:#2546a3}
+    .order-body{padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .ob-section h4{font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:#aaa;margin-bottom:8px;font-weight:600}
+    .ob-section p{font-size:.9rem;line-height:1.6}
+    .items-list{list-style:none}
+    .items-list li{display:flex;justify-content:space-between;font-size:.88rem;padding:5px 0;border-bottom:1px dashed #f0f0f0;gap:12px}
+    .items-list li:last-child{border-bottom:none}
+    .item-price{font-weight:600;white-space:nowrap}
+    .order-footer{padding:14px 22px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f0f0f0;flex-wrap:wrap;gap:12px}
+    .order-total{font-size:1rem;font-weight:700}
+    .order-total span{color:var(--pink);font-family:"Cormorant Garamond",serif;font-size:1.15rem}
+    .order-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .oa-btn{padding:7px 16px;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer;border:none;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:opacity .2s;font-family:"DM Sans",sans-serif}
+    .oa-btn:hover{opacity:.85}
+    .oa-btn.wa{background:#25d366;color:#fff}
+    .oa-btn.reorder{background:var(--pink);color:#fff}
+    .oa-btn.delete{background:#fde8e8;color:#a32929}
+    .btn-load{padding:12px 32px;border:2px solid var(--pink);border-radius:999px;background:transparent;color:var(--pink);font-family:"DM Sans",sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s}
+    .btn-load:hover{background:var(--pink);color:#fff}
+    .load-more-wrap{text-align:center;margin-top:20px}
+    @media(max-width:600px){.order-body{grid-template-columns:1fr}.stats-row{grid-template-columns:1fr 1fr}.topbar{padding:14px 16px}.container{padding:24px 12px 60px}}
+  </style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="index.html" class="topbar-brand">HAMARA BEAUTY</a>
+  <div class="topbar-nav">
+    <a href="shop.html"><i class="fa fa-bag-shopping"></i> Shop</a>
+    <a href="booking.html"><i class="fa fa-calendar"></i> Book</a>
+    <a href="my-orders.html" class="active"><i class="fa fa-box"></i> My Orders</a>
+    <a href="cart.html"><i class="fa fa-cart-shopping"></i></a>
+  </div>
+</nav>
+
+<header class="page-header">
+  <h1>My <span class="pink">Orders</span></h1>
+  <p>Track your purchases and booking history</p>
+</header>
+
+<main class="container">
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-label">Total Orders</div></div>
+    <div class="stat-card"><div class="stat-num" id="statPaid">0</div><div class="stat-label">Paid</div></div>
+    <div class="stat-card"><div class="stat-num" id="statPending">0</div><div class="stat-label">Pending</div></div>
+  </div>
+  <div class="filter-bar">
+    <input type="text" id="searchInput" placeholder="Search by reference or product…">
+    <select id="statusFilter">
+      <option value="">All Statuses</option>
+      <option value="paid">Paid</option>
+      <option value="unpaid">Pay on Delivery</option>
+      <option value="failed">Failed</option>
+    </select>
+    <button onclick="clearOrders()"><i class="fa fa-trash"></i> Clear All</button>
+  </div>
+  <div id="orderList"></div>
+  <div class="load-more-wrap" id="loadMoreWrap" style="display:none">
+    <button class="btn-load" onclick="loadMore()">Load more orders</button>
+  </div>
+</main>
+
+<script>
+"use strict";
+const ORDERS_KEY="hamaraOrders",WHATSAPP="2348060115395",PAGE_SIZE=5;
+let page=1,filtered=[];
+function getOrders(){try{return JSON.parse(localStorage.getItem(ORDERS_KEY)||"[]")}catch{return[]}}
+function fmt(n){return"₦"+Number(n||0).toLocaleString("en-NG")}
+function fmtDate(ts){if(!ts)return"—";const d=new Date(ts);return d.toLocaleDateString("en-NG",{day:"numeric",month:"short",year:"numeric"})+" · "+d.toLocaleTimeString("en-NG",{hour:"2-digit",minute:"2-digit"})}
+function pill(s){const m={paid:["pill-paid","Paid"],unpaid:["pill-unpaid","Pay on Delivery"],failed:["pill-failed","Failed"],pending:["pill-pending","Pending"]};const[c,l]=m[s]||["pill-pending",s||"Pending"];return`<span class="pill ${c}">${l}</span>`}
+function renderStats(o){document.getElementById("statTotal").textContent=o.length;document.getElementById("statPaid").textContent=o.filter(x=>x.paymentStatus==="paid").length;document.getElementById("statPending").textContent=o.filter(x=>x.paymentStatus!=="paid").length}
+function buildCard(o){
+  const items=Array.isArray(o.items)?o.items:[];
+  const ih=items.map(it=>`<li><span>${it.name||it.product||"Item"}${it.quantity>1?" ×"+it.quantity:""}</span><span class="item-price">${fmt((it.price||0)*(it.quantity||1))}</span></li>`).join("")||"<li><span>Order details</span></li>";
+  const wm=encodeURIComponent(`Hi Hamara Beauty! Following up on order ${o.reference||o.id}.\nAmount: ${fmt(o.total)}\nStatus: ${o.paymentStatus||"pending"}`);
+  return`<div class="order-card" id="card-${o.id}">
+    <div class="order-header"><div><div class="order-ref">${o.reference||o.id||"Order"}</div><div class="order-date">${fmtDate(o.createdAt)}</div></div>${pill(o.paymentStatus)}</div>
+    <div class="order-body">
+      <div class="ob-section"><h4><i class="fa fa-box fa-sm"></i> Items</h4><ul class="items-list">${ih}</ul></div>
+      <div class="ob-section"><h4><i class="fa fa-truck fa-sm"></i> Delivery</h4><p>${o.deliveryInfo?(o.deliveryInfo.address||o.deliveryInfo.city||"Saved"):"Not specified"}</p>${o.paymentMethod?`<p style="margin-top:6px;color:#888;font-size:.82rem;">Payment: ${o.paymentMethod==="pay_on_delivery"?"Pay on Delivery":"Card"}</p>`:""}</div>
+    </div>
+    <div class="order-footer">
+      <div class="order-total">Total: <span>${fmt(o.total)}</span></div>
+      <div class="order-actions">
+        <a class="oa-btn wa" href="https://wa.me/${WHATSAPP}?text=${wm}" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+        <button class="oa-btn reorder" onclick="reorder('${o.id}')"><i class="fa fa-rotate-right"></i> Reorder</button>
+        <button class="oa-btn delete" onclick="deleteOrder('${o.id}')"><i class="fa fa-trash"></i></button>
+      </div>
+    </div>
+  </div>`;
+}
+function applyFilters(){
+  const q=document.getElementById("searchInput").value.toLowerCase().trim();
+  const s=document.getElementById("statusFilter").value;
+  filtered=getOrders().filter(o=>{
+    const mq=!q||(o.reference||"").toLowerCase().includes(q)||(o.id||"").toLowerCase().includes(q)||(Array.isArray(o.items)&&o.items.some(it=>(it.name||it.product||"").toLowerCase().includes(q)));
+    const ms=!s||o.paymentStatus===s;
+    return mq&&ms;
+  });
+  page=1;renderList();
+}
+function renderList(){
+  const list=document.getElementById("orderList");
+  if(!filtered.length){list.innerHTML=`<div class="empty-state"><div class="icon"><i class="fa fa-box-open"></i></div><h3>No orders yet</h3><p>You haven't placed any orders yet.</p><a href="shop.html">Start shopping</a></div>`;document.getElementById("loadMoreWrap").style.display="none";return;}
+  const slice=filtered.slice(0,page*PAGE_SIZE);
+  list.innerHTML=slice.map(buildCard).join("");
+  document.getElementById("loadMoreWrap").style.display=slice.length<filtered.length?"block":"none";
+}
+function loadMore(){page++;renderList()}
+function deleteOrder(id){if(!confirm("Remove this order?"))return;const o=getOrders().filter(x=>x.id!==id);localStorage.setItem(ORDERS_KEY,JSON.stringify(o));renderStats(o);applyFilters()}
+function reorder(id){
+  const o=getOrders().find(x=>x.id===id);
+  if(!o||!Array.isArray(o.items)){alert("Cannot reorder.");return}
+  let cart=[];try{cart=JSON.parse(localStorage.getItem("hamaraCart")||"[]")}catch{}
+  o.items.forEach(it=>{const ex=cart.find(c=>c.id===(it.id||it.productId));if(ex){ex.quantity=(ex.quantity||1)+(it.quantity||1)}else{cart.push({id:it.id||it.productId||("item-"+Date.now()),name:it.name||it.product||"Product",price:it.price||0,quantity:it.quantity||1,image:it.image||""})}});
+  localStorage.setItem("hamaraCart",JSON.stringify(cart));
+  alert("Items added to cart!");window.location.href="cart.html";
+}
+function clearOrders(){if(!confirm("Clear ALL order history?"))return;localStorage.removeItem(ORDERS_KEY);renderStats([]);applyFilters()}
+(function(){const o=getOrders();renderStats(o);filtered=o;renderList();document.getElementById("searchInput").addEventListener("input",applyFilters);document.getElementById("statusFilter").addEventListener("change",applyFilters)})();
+</script>
+</body>
+</html>
