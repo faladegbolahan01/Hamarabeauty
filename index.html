@@ -1,364 +1,380 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Hamara Beauty - Premium beauty services and beauty products.">
-    <title>Hamara Beauty | Your Beauty. Your Confidence. Your Glow.</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hamara Beauty — Premium Makeup Artist</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
 </head>
-
 <body>
 
-    <header class="site-header" id="siteHeader">
-        <div class="navbar container">
-            <a href="index.html" class="logo">
-                <span class="logo-main">Hamara</span>
-                <span class="logo-accent">Beauty</span>
-            </a>
-            <nav class="nav-menu" id="navMenu">
-                <a href="index.html" class="nav-link active">Home</a>
-                <a href="./about.html" class="nav-link">About</a>
-                <a href="./services.html" class="nav-link">Services</a>
-                <a href="./shop.html" class="nav-link">Shop</a>
-                <a href="./gallery.html" class="nav-link">Gallery</a>
-                <a href="#reviews" class="nav-link">Reviews</a>
-                <a href="./contact.html" class="nav-link">Contact</a>
-            </nav>
-            <div class="nav-actions">
-                <button class="nav-action" id="searchButton" aria-label="Search">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
-                <a href="cart.html" class="nav-action cart-button" aria-label="Shopping bag">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                    <span class="cart-count" id="cartCount">0</span>
-                </a>
-                <a href="./booking.html" class="nav-book">Book Now</a>
-                <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
-                    <span></span><span></span><span></span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <div class="search-overlay" id="searchOverlay">
-        <button class="search-close" id="searchClose" aria-label="Close search">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-        <div class="search-box">
-            <span>SEARCH HAMARA BEAUTY</span>
-            <h2>Find something beautiful.</h2>
-            <div class="search-field">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="searchInput" placeholder="Search products...">
-            </div>
-        </div>
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close" id="searchClose"><i class="fa fa-times"></i></button>
+  <div class="search-box">
+    <span>SEARCH</span>
+    <h2>What are you looking for?</h2>
+    <div class="search-field">
+      <i class="fa fa-search"></i>
+      <input type="text" placeholder="Search products, services…" />
     </div>
+  </div>
+</div>
 
-    <main>
+<header class="site-header" id="siteHeader">
+  <div class="container">
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-main">Hamara</span>
+        <span class="logo-accent">Beauty</span>
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="./shop.html" class="nav-link">Shop</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="booking.html" class="nav-link">Book</a></li>
+        <li><a href="#reviews" class="nav-link">Reviews</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="nav-action" id="searchBtn" aria-label="Search">
+          <i class="fa fa-search"></i>
+        </button>
+        <a href="./shop.html" class="nav-action" aria-label="Wishlist">
+          <i class="fa fa-heart"></i>
+        </a>
+        <a href="checkout.html" class="nav-action" aria-label="Cart">
+          <i class="fa fa-shopping-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <a href="booking.html" class="nav-book">Book Now</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+</header>
 
-        <section class="hero" id="home">
-            <div class="hero-overlay"></div>
-            <div class="hero-content container">
-                <div class="hero-copy" data-aos="fade-right" data-aos-duration="1200">
-                    <span class="eyebrow">PREMIUM BEAUTY & WELLNESS</span>
-                    <h1>Your Beauty.<br>Your Confidence.<br><em>Your Glow.</em></h1>
-                    <p>Discover premium beauty services and carefully selected products created to make you look beautiful, feel confident and shine with your own unique glow.</p>
-                    <div class="hero-buttons">
-                        <a href="booking.html" class="btn btn-primary">
-                            Book An Appointment <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                        <a href="#shop" class="btn btn-outline">Explore Products</a>
-                    </div>
-                    <div class="hero-trust">
-                        <div class="trust-item">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>Professional Services</span>
-                        </div>
-                        <div class="trust-item">
-                            <i class="fa-solid fa-circle-check"></i>
-                            <span>Quality Products</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-scroll"><span></span>Scroll to explore</div>
-        </section>
-
-        <section class="features">
-            <div class="container features-grid">
-                <div class="feature" data-aos="fade-up" data-aos-delay="100">
-                    <div class="feature-icon"><i class="fa-solid fa-gem"></i></div>
-                    <div><h3>Premium Quality</h3><p>Beauty products you can trust.</p></div>
-                </div>
-                <div class="feature" data-aos="fade-up" data-aos-delay="200">
-                    <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                    <div><h3>Professional Care</h3><p>Beauty services made for you.</p></div>
-                </div>
-                <div class="feature" data-aos="fade-up" data-aos-delay="300">
-                    <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
-                    <div><h3>Fast Delivery</h3><p>We deliver across Nigeria.</p></div>
-                </div>
-                <div class="feature" data-aos="fade-up" data-aos-delay="400">
-                    <div class="feature-icon"><i class="fa-solid fa-shield-heart"></i></div>
-                    <div><h3>Secure Payment</h3><p>Safe and protected checkout.</p></div>
-                </div>
-            </div>
-        </section>
-
-        <section class="about section" id="about">
-            <div class="container about-grid">
-                <div class="about-images" data-aos="fade-right" data-aos-duration="1000">
-                    <div class="about-main-image">
-                        <img src="https://i.pinimg.com/736x/f9/4d/b6/f94db6e4093830f92cfe56c381deacf8.jpg" alt="Beauty woman">
-                    </div>
-                    <div class="about-small-image">
-                        <img src="https://i.pinimg.com/736x/2e/ab/f6/2eabf61535b8723376d8ee2a0d77f62c.jpg" alt="Beauty products">
-                    </div>
-                    <div class="about-badge">
-                        <strong>100%</strong>
-                        <span>Beauty<br>Focused</span>
-                    </div>
-                </div>
-                <div class="about-content" data-aos="fade-left" data-aos-duration="1000">
-                    <span class="section-label">ABOUT HAMARA BEAUTY</span>
-                    <h2>Beauty that makes <em>you</em> feel like you.</h2>
-                    <p>At Hamara Beauty, we believe beauty is more than appearance. It is confidence, self-expression and feeling comfortable in your own skin.</p>
-                    <p>From professional beauty services to carefully selected beauty products, everything we offer is designed with you in mind.</p>
-                    <a href="#contact" class="text-link">Learn More About Us <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-            </div>
-        </section>
-                <section class="services section" id="services">
-            <div class="container">
-                <div class="section-heading" data-aos="fade-up">
-                    <div>
-                        <span class="section-label">WHAT WE OFFER</span>
-                        <h2>Our Beauty Services</h2>
-                        <p>Professional beauty experiences designed to bring out your best.</p>
-                    </div>
-                    <a href="booking.html" class="text-link">Book A Service <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-                <div class="services-grid">
-                    <article class="service-card" data-aos="fade-up" data-aos-delay="100">
-                        <div class="service-image">
-                            <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=85" alt="Makeup service">
-                        </div>
-                        <div class="service-content">
-                            <span>01</span>
-                            <h3>Makeup</h3>
-                            <p>Professional makeup for everyday looks and special occasions.</p>
-                            <a href="booking.html">Book Service <i class="fa-solid fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-                    <article class="service-card" data-aos="fade-up" data-aos-delay="200">
-                        <div class="service-image">
-                            <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=900&q=85" alt="Hair beauty service">
-                        </div>
-                        <div class="service-content">
-                            <span>02</span>
-                            <h3>Hair</h3>
-                            <p>Beautiful hair styling designed around your personal look.</p>
-                            <a href="booking.html">Book Service <i class="fa-solid fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-                    <article class="service-card" data-aos="fade-up" data-aos-delay="300">
-                        <div class="service-image">
-                            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=85" alt="Nail beauty service">
-                        </div>
-                        <div class="service-content">
-                            <span>03</span>
-                            <h3>Nails</h3>
-                            <p>Elegant nail care and beautiful finishes for every occasion.</p>
-                            <a href="booking.html">Book Service <i class="fa-solid fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-                    <article class="service-card" data-aos="fade-up" data-aos-delay="400">
-                        <div class="service-image">
-                            <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&q=85" alt="Beauty treatment">
-                        </div>
-                        <div class="service-content">
-                            <span>04</span>
-                            <h3>Beauty Care</h3>
-                            <p>Relaxing beauty treatments created to help you feel refreshed.</p>
-                            <a href="booking.html">Book Service <i class="fa-solid fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="shop section" id="shop">
-            <div class="container">
-                <div class="section-heading" data-aos="fade-up">
-                    <div>
-                        <span class="section-label">SHOP OUR COLLECTION</span>
-                        <h2>Beauty Favourites</h2>
-                        <p>Discover products selected to elevate your beauty routine.</p>
-                    </div>
-                    <a href="shop.html" class="text-link">View All Products <i class="fa-solid fa-arrow-right"></i></a>
-                </div>
-                <div class="products-grid">
-
-                    <article class="product-card" data-aos="fade-up" data-aos-delay="100">
-                        <div class="product-image">
-                            <span class="sale">-15%</span>
-                            <button class="wishlist"><i class="fa-regular fa-heart"></i></button>
-                            <img src="https://i.pinimg.com/736x/40/e7/a4/40e7a42154a670f855e3f89b5b8b12e7.jpg" alt="Matte Foundation">
-                        </div>
-                        <div class="product-info">
-                            <span class="product-category">FACE</span>
-                            <h3>Matte Foundation</h3>
-                            <div class="rating">★★★★★ <small>(24)</small></div>
-                            <div class="price"><strong>₦12,500</strong> <del>₦14,700</del></div>
-                            <button class="add-cart" data-product="Matte Foundation" data-id="matte-foundation" data-price="12500">Add To Cart</button>
-                        </div>
-                    </article>
-
-                    <article class="product-card" data-aos="fade-up" data-aos-delay="200">
-                        <div class="product-image">
-                            <span class="sale">-20%</span>
-                            <button class="wishlist"><i class="fa-regular fa-heart"></i></button>
-                            <img src="https://images.unsplash.com/photo-1583241800698-e8ab01830a07?auto=format&fit=crop&w=800&q=85" alt="Eyeshadow Palette">
-                        </div>
-                        <div class="product-info">
-                            <span class="product-category">EYES</span>
-                            <h3>Eyeshadow Palette</h3>
-                            <div class="rating">★★★★★ <small>(18)</small></div>
-                            <div class="price"><strong>₦16,800</strong> <del>₦21,000</del></div>
-                            <button class="add-cart" data-product="Eyeshadow Palette" data-id="eyeshadow-palette" data-price="16800">Add To Cart</button>
-                        </div>
-                    </article>
-
-                    <article class="product-card" data-aos="fade-up" data-aos-delay="300">
-                        <div class="product-image">
-                            <button class="wishlist"><i class="fa-regular fa-heart"></i></button>
-                            <img src="https://images.unsplash.com/photo-1619451334792-150fd785ee74?auto=format&fit=crop&w=800&q=85" alt="Matte Lipstick">
-                        </div>
-                        <div class="product-info">
-                            <span class="product-category">LIPS</span>
-                            <h3>Matte Lipstick</h3>
-                            <div class="rating">★★★★★ <small>(31)</small></div>
-                            <div class="price"><strong>₦9,500</strong></div>
-                            <button class="add-cart" data-product="Matte Lipstick" data-id="matte-lipstick" data-price="9500">Add To Cart</button>
-                        </div>
-                    </article>
-
-                    <article class="product-card" data-aos="fade-up" data-aos-delay="400">
-                        <div class="product-image">
-                            <span class="sale">-10%</span>
-                            <button class="wishlist"><i class="fa-regular fa-heart"></i></button>
-                            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=85" alt="Makeup Brush Set">
-                        </div>
-                        <div class="product-info">
-                            <span class="product-category">BRUSHES</span>
-                            <h3>Makeup Brush Set</h3>
-                            <div class="rating">★★★★★ <small>(42)</small></div>
-                            <div class="price"><strong>₦22,000</strong> <del>₦24,500</del></div>
-                            <button class="add-cart" data-product="Makeup Brush Set" data-id="makeup-brush-set" data-price="22000">Add To Cart</button>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-                <section class="reviews section" id="reviews">
-            <div class="container">
-                <div class="section-heading" data-aos="fade-up">
-                    <div>
-                        <span class="section-label">WHAT CLIENTS SAY</span>
-                        <h2>Real Reviews</h2>
-                        <p>Hear from women who have experienced Hamara Beauty.</p>
-                    </div>
-                </div>
-                <div class="reviews-grid">
-                    <div class="review-card" data-aos="fade-up" data-aos-delay="100">
-                        <div class="stars">★★★★★</div>
-                        <p>"Hamara Beauty made me feel so confident on my wedding day. The makeup was absolutely perfect and lasted all day."</p>
-                        <div class="reviewer"><strong>Amaka O.</strong> <span>Bridal Makeup</span></div>
-                    </div>
-                    <div class="review-card" data-aos="fade-up" data-aos-delay="200">
-                        <div class="stars">★★★★★</div>
-                        <p>"I ordered the foundation and brush set — both arrived quickly and the quality is amazing. Will definitely order again!"</p>
-                        <div class="reviewer"><strong>Fatima B.</strong> <span>Product Customer</span></div>
-                    </div>
-                    <div class="review-card" data-aos="fade-up" data-aos-delay="300">
-                        <div class="stars">★★★★★</div>
-                        <p>"The full glam look she did for my birthday was everything I wanted. So professional and so talented!"</p>
-                        <div class="reviewer"><strong>Chidinma E.</strong> <span>Full Glam Makeup</span></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="cta-section section">
-            <div class="container">
-                <div class="cta-box" data-aos="fade-up">
-                    <span class="section-label">READY TO GLOW?</span>
-                    <h2>Book your beauty appointment today.</h2>
-                    <p>Whether it's a special event or everyday glam — we've got you covered.</p>
-                    <a href="booking.html" class="btn btn-primary">
-                        Book An Appointment <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="footer" id="contact">
-        <div class="container footer-grid">
-            <div class="footer-brand">
-                <a href="index.html" class="logo">
-                    <span class="logo-main">Hamara</span>
-                    <span class="logo-accent">Beauty</span>
-                </a>
-                <p>Premium beauty services and carefully selected products for the modern Nigerian woman.</p>
-                <div class="social-links">
-                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-                    <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                </div>
-            </div>
-            <div class="footer-column">
-                <h3>Explore</h3>
-                <a href="about.html">About</a>
-                <a href="services.html">Services</a>
-                <a href="gallery.html">Gallery</a>
-                <a href="shop.html">Shop</a>
-                <a href="booking.html">Book Appointment</a>
-            </div>
-            <div class="footer-column">
-                <h3>Customer</h3>
-                <a href="my-orders.html">My Orders</a>
-                <a href="cart.html">My Cart</a>
-                <a href="contact.html">Contact Us</a>
-            </div>
-            <div class="footer-column">
-                <h3>Contact</h3>
-                <p><i class="fa-solid fa-location-dot"></i> Lagos, Nigeria</p>
-                <p><i class="fa-solid fa-phone"></i> +234 806 011 5395</p>
-                <p><i class="fa-solid fa-envelope"></i> hello@hamarabeautyworld.com</p>
-            </div>
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-copy" data-aos="fade-up">
+        <span class="eyebrow">Premium Makeup Artist · Lagos</span>
+        <h1>Beauty That <em>Tells</em><br>Your Story</h1>
+        <p>From bridal glam to everyday elegance — we craft looks that feel as extraordinary as you are.</p>
+        <div class="hero-buttons">
+          <a href="booking.html" class="btn btn-primary">
+            <i class="fa fa-calendar"></i> Book a Session
+          </a>
+          <a href="./shop.html" class="btn btn-outline">
+            Shop Products <i class="fa fa-arrow-right"></i>
+          </a>
         </div>
-        <div class="container footer-bottom">
-            <p>© 2026 Hamara Beauty. All rights reserved.</p>
-            <div>
-                <a href="my-orders.html">My Orders</a>
-                <a href="#">Privacy Policy</a>
-                <a href="booking-admin.html" style="color:#e85d91">Admin</a>
-            </div>
+        <div class="hero-trust">
+          <span class="trust-item"><i class="fa fa-star"></i> 500+ Happy Clients</span>
+          <span class="trust-item"><i class="fa fa-shield-halved"></i> Premium Products Only</span>
+          <span class="trust-item"><i class="fa fa-location-dot"></i> Lagos & Nationwide</span>
         </div>
-    </footer>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><span></span> SCROLL</div>
+</section>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="main.js"></script>
+<section class="features">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature" data-aos="fade-up" data-aos-delay="0">
+        <div class="feature-icon"><i class="fa fa-truck"></i></div>
+        <div><h3>Fast Delivery</h3><p>Lagos same-day, nationwide 2–5 days</p></div>
+      </div>
+      <div class="feature" data-aos="fade-up" data-aos-delay="80">
+        <div class="feature-icon"><i class="fa fa-medal"></i></div>
+        <div><h3>Certified Artist</h3><p>Trained, insured & highly reviewed</p></div>
+      </div>
+      <div class="feature" data-aos="fade-up" data-aos-delay="160">
+        <div class="feature-icon"><i class="fa fa-rotate-left"></i></div>
+        <div><h3>Easy Returns</h3><p>7-day hassle-free product returns</p></div>
+      </div>
+      <div class="feature" data-aos="fade-up" data-aos-delay="240">
+        <div class="feature-icon"><i class="fa fa-headset"></i></div>
+        <div><h3>24/7 Support</h3><p>WhatsApp us anytime, we respond fast</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-</body>
-</html>
+<section class="about section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-images" data-aos="fade-right">
+        <div class="about-main-image">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=85" alt="Makeup Artist at work" />
+        </div>
+        <div class="about-small-image">
+          <img src="https://images.unsplash.com/photo-1512207856373-4f0ba62ddfb1?auto=format&fit=crop&w=400&q=85" alt="Beauty products" />
+        </div>
+        <div class="about-badge">
+          <strong>5+</strong>
+          <span>Years of Excellence</span>
+        </div>
+      </div>
+      <div class="about-content" data-aos="fade-left">
+        <span class="eyebrow">Our Story</span>
+        <h2>Passion Meets <em>Precision</em></h2>
+        <p>Hamara Beauty was born from a love for artistry and a belief that every woman deserves to feel stunning. We blend skill with creativity to deliver looks that last and leave lasting impressions.</p>
+        <p>From intimate studio sessions to large bridal parties, we bring the same dedication, premium products, and meticulous attention to detail to every appointment.</p>
+        <a href="services.html" class="btn btn-primary" style="margin-top:20px">View Our Services <i class="fa fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services section" id="services">
+  <div class="container">
+    <div class="section-heading center" data-aos="fade-up">
+      <span class="eyebrow">What We Offer</span>
+      <h2>Our Services</h2>
+      <p>Tailored beauty experiences for every occasion</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="service-image">
+          <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80" alt="Bridal Makeup" />
+        </div>
+        <div class="service-content">
+          <span>SIGNATURE</span>
+          <h3>Bridal Glam</h3>
+          <p>Your wedding day deserves perfection. Full glam package with trial included.</p>
+          <a href="booking.html">Book Now <i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="service-image">
+          <img src="https://images.unsplash.com/photo-1512207856373-4f0ba62ddfb1?auto=format&fit=crop&w=600&q=80" alt="Editorial Makeup" />
+        </div>
+        <div class="service-content">
+          <span>CREATIVE</span>
+          <h3>Editorial</h3>
+          <p>Bold, artistic looks for photoshoots, campaigns and fashion events.</p>
+          <a href="booking.html">Book Now <i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="service-image">
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80" alt="Party Makeup" />
+        </div>
+        <div class="service-content">
+          <span>FESTIVE</span>
+          <h3>Party Ready</h3>
+          <p>Turn heads at every event — owambe, birthday, dinner, graduation.</p>
+          <a href="booking.html">Book Now <i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="service-image">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80" alt="Skincare" />
+        </div>
+        <div class="service-content">
+          <span>WELLNESS</span>
+          <h3>Skincare</h3>
+          <p>Prep your skin for perfection. Facials, hydration, and glow treatments.</p>
+          <a href="booking.html">Book Now <i class="fa fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shop section" id="shop">
+  <div class="container">
+    <div class="section-heading" data-aos="fade-up">
+      <div>
+        <span class="eyebrow">Our Store</span>
+        <h2>Featured Products</h2>
+      </div>
+      <a href="./shop.html" class="text-link">View All <i class="fa fa-arrow-right"></i></a>
+    </div>
+    <div class="products-grid">
+      <div class="product-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="product-image">
+          <span class="sale">SALE</span>
+          <button class="wishlist"><i class="fa fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80" alt="Matte Foundation" />
+        </div>
+        <div class="product-info">
+          <span class="product-category">FOUNDATION</span>
+          <h3>Matte Foundation</h3>
+          <div class="rating">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+            <small>(48)</small>
+          </div>
+          <div class="price"><strong>₦12,500</strong><del>₦15,000</del></div>
+          <button class="add-cart" data-product="Matte Foundation" data-id="matte-foundation" data-price="12500">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="product-image">
+          <button class="wishlist"><i class="fa fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1512207856373-4f0ba62ddfb1?auto=format&fit=crop&w=500&q=80" alt="Eyeshadow Palette" />
+        </div>
+        <div class="product-info">
+          <span class="product-category">EYES</span>
+          <h3>Eyeshadow Palette</h3>
+          <div class="rating">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-stroke"></i>
+            <small>(32)</small>
+          </div>
+          <div class="price"><strong>₦16,800</strong></div>
+          <button class="add-cart" data-product="Eyeshadow Palette" data-id="eyeshadow-palette" data-price="16800">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="product-image">
+          <span class="sale">HOT</span>
+          <button class="wishlist"><i class="fa fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1586495777744-4e6232bf2f2c?auto=format&fit=crop&w=500&q=80" alt="Matte Lipstick" />
+        </div>
+        <div class="product-info">
+          <span class="product-category">LIPS</span>
+          <h3>Matte Lipstick</h3>
+          <div class="rating">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+            <small>(67)</small>
+          </div>
+          <div class="price"><strong>₦9,500</strong><del>₦11,000</del></div>
+          <button class="add-cart" data-product="Matte Lipstick" data-id="matte-lipstick" data-price="9500">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="product-image">
+          <button class="wishlist"><i class="fa fa-heart"></i></button>
+          <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=500&q=80" alt="Makeup Brush Set" />
+        </div>
+        <div class="product-info">
+          <span class="product-category">TOOLS</span>
+          <h3>Makeup Brush Set</h3>
+          <div class="rating">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-stroke"></i>
+            <small>(21)</small>
+          </div>
+          <div class="price"><strong>₦22,000</strong></div>
+          <button class="add-cart" data-product="Makeup Brush Set" data-id="makeup-brush-set" data-price="22000">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why-us section">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-content" data-aos="fade-right">
+        <span class="eyebrow">Why Choose Us</span>
+        <h2>The Hamara Difference</h2>
+        <p>We don't just do makeup — we craft experiences that build confidence and celebrate your unique beauty.</p>
+        <div class="why-list">
+          <div class="why-item">
+            <span>01</span>
+            <div><h3>Premium Products Only</h3><p>We use and sell only high-quality, skin-safe cosmetics trusted by professionals.</p></div>
+          </div>
+          <div class="why-item">
+            <span>02</span>
+            <div><h3>Tailored to You</h3><p>Every look is customised to your skin tone, face shape, and the occasion.</p></div>
+          </div>
+          <div class="why-item">
+            <span>03</span>
+            <div><h3>Reliable & Punctual</h3><p>We show up on time, every time — because your schedule matters.</p></div>
+          </div>
+          <div class="why-item">
+            <span>04</span>
+            <div><h3>Long-lasting Results</h3><p>Techniques and products chosen to keep you flawless from morning to night.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="why-image" data-aos="fade-left">
+        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=700&q=85" alt="Why Hamara Beauty" style="width:100%;height:100%;object-fit:cover;border-radius:2px;" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews" style="background:var(--black-2);">
+  <div class="container">
+    <div class="section-heading center" data-aos="fade-up">
+      <span class="eyebrow">Client Love</span>
+      <h2>What They're Saying</h2>
+      <p>Real words from our beautiful clients</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:50px;">
+      <div data-aos="fade-up" data-aos-delay="0" style="background:var(--black);border:1px solid var(--border);padding:30px;border-radius:2px;">
+        <div style="color:#f5b24c;margin-bottom:12px;font-size:13px;">★★★★★</div>
+        <p style="color:var(--text);font-size:14px;line-height:1.75;margin-bottom:20px;">"Hamara Beauty made me feel like royalty on my wedding day. The makeup lasted all 10 hours without a touch-up. Absolutely stunning!"</p>
+        <strong style="color:var(--pink-light);font-size:13px;">— Adaeze O., Lagos</strong>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="80" style="background:var(--black);border:1px solid var(--border);padding:30px;border-radius:2px;">
+        <div style="color:#f5b24c;margin-bottom:12px;font-size:13px;">★★★★★</div>
+        <p style="color:var(--text);font-size:14px;line-height:1.75;margin-bottom:20px;">"I ordered the foundation and lipstick — arrived beautifully packaged within 2 days. The quality is chef's kiss. Already reordered!"</p>
+        <strong style="color:var(--pink-light);font-size:13px;">— Fatima A., Abuja</strong>
+      </div>
+      <div data-aos="fade-up" data-aos-delay="160" style="background:var(--black);border:1px solid var(--border);padding:30px;border-radius:2px;">
+        <div style="color:#f5b24c;margin-bottom:12px;font-size:13px;">★★★★★</div>
+        <p style="color:var(--text);font-size:14px;line-height:1.75;margin-bottom:20px;">"The artist understood my vision immediately. My owambe look was perfection — everyone kept asking who did my makeup!"</p>
+        <strong style="color:var(--pink-light);font-size:13px;">— Blessing T., Port Harcourt</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--pink);text-align:center;">
+  <div class="container" data-aos="fade-up">
+    <span class="eyebrow" style="color:rgba(255,255,255,0.75);">Ready to Glow?</span>
+    <h2 style="color:white;margin:12px 0 20px;">Book Your Session Today</h2>
+    <p style="color:rgba(255,255,255,0.8);max-width:500px;margin:0 auto 30px;">Slots fill up fast. Secure your date now and let us create something beautiful together.</p>
+    <a href="booking.html" class="btn" style="background:white;color:var(--pink);font-weight:700;">
+      <i class="fa fa-calendar"></i> Book an Appointment
+    </a>
+  </div>
+</section>
+
+<footer style="background:var(--black-2);border-top:1px solid var(--border);padding:60px 0 30px;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px;">
+      <div>
+        <a href="index.html" class="logo" style="margin-bottom:16px;display:inline-flex;">
+          <span class="logo-main">Hamara</span>
+          <span class="logo-accent">Beauty</span>
+        </a>
+        <p style="font-size:13px;line-height:1.8;max-width:260px;">Premium makeup artistry and beauty products based in Lagos, Nigeria. Beauty for every woman, every occasion.</p>
+        <div style="display:flex;gap:10px;margin-top:20px;">
+          <a href="https://wa.me/2348060115395" style="width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;color:white;font-size:14px;"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" style="width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;color:white;font-size:14px;"><i class="fab fa-instagram"></i></a>
+          <a href="#" style="width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;color:white;font-size:14px;"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-family:var(--body);font-size:13px;font-weight:700;margin-bottom:16px;color:white;">Services</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+          <li><a href="booking.html" style="font-size:13px;color:var(--muted);">Bridal Makeup</a></li>
+          <li><a href="booking.html" style="font-size:13px;color:var(--muted);">Editorial</a></li>
+          <li><a href="booking.html" style="font-size:13px;color:var(--muted);">Party Glam</a></li>
+          <li><a href="booking.html" style="font-size:13px;color:var(--muted);">Skincare</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-family:var(--body);font-size:13px;font-weight:700;margin-bottom:16px;color:white;">Help</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+          <li><a href="./shop.html" style="font-size:13px;color:var(--muted);">Shop</a></li>
+          <li><a href="checkout.html" style="font-size:13px;color:var(--muted);">Checkout</a></li>
+          <li><a href="my-orders.html" style="font-size:13px;color:var(--muted);">My Orders</a></li>
+          <li><a href="contact.html" style="font-size:13px;color:var(--muted);">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="font-family:var(--body);font-size:13px;font-weight:700;margin-bottom:16px;color:white;">Contact</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+          <li style="font-size:13px;color:var(--muted);"><i class="fa fa-phone" style="color:var(--pink);margin-right:8px;"></i>+234 806 011 5395</li>
+          
